@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ السيرة الذاتية - بلاك بيربل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* الأنماط الأساسية ستأتي من ملف CSS */
+    </style>
+</head>
+<body>
+    <!-- الخلفية -->
+    <div class="bg-animation"></div>
+    
+    <!-- الحاوية الرئيسية -->
+    <div class="app-container">
+        
+        <!-- الهيدر -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>CV Builder</h1>
+                    <p>منشئ السيرة الذاتية</p>
+                </div>
+            </div>
+            <div class="progress-info">
+                <div class="step-counter">الخطوة <span id="currentStepNum">1</span>/4</div>
+                <div class="progress-track">
+                    <div class="progress-line" id="progressLine"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- ========== الخطوة 1: المعلومات الشخصية ========== -->
+            <section class="step active" id="step1">
+                <div class="step-header">
+                    <h2><i class="fas fa-user-tie"></i> المعلومات الشخصية</h2>
+                    <p class="step-desc">ابدأ بإدخال بياناتك الأساسية</p>
+                </div>
+                
+                <div class="form-card">
+                    <div class="input-field">
+                        <label for="fullName">
+                            <i class="fas fa-signature"></i> الاسم الكامل *
+                        </label>
+                        <input type="text" id="fullName" placeholder="مثال: أحمد محمد" 
+                               class="input-box" required>
+                        <div class="field-hint">اكتب اسمك كما يظهر في الوثائق الرسمية</div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="jobTitle">
+                            <i class="fas fa-briefcase"></i> المسمى الوظيفي
+                        </label>
+                        <input type="text" id="jobTitle" placeholder="مثال: مطور ويب" 
+                               class="input-box">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> البريد الإلكتروني *
+                            </label>
+                            <input type="email" id="email" placeholder="name@example.com" 
+                                   class="input-box" required>
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i> رقم الهاتف
+                            </label>
+                            <input type="tel" id="phone" placeholder="05X XXX XXXX" 
+                                   class="input-box">
+                        </div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="address">
+                            <i class="fas fa-map-marker-alt"></i> العنوان
+                        </label>
+                        <input type="text" id="address" placeholder="المدينة، الدولة" 
+                               class="input-box">
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="summary">
+                            <i class="fas fa-file-alt"></i> ملخص شخصي
+                        </label>
+                        <textarea id="summary" rows="3" 
+                                  placeholder="اكتب نبذة مختصرة عنك، خبراتك، وأهدافك المهنية..."
+                                  class="textarea-box"></textarea>
+                        <div class="field-hint">3-4 جمل تكفي</div>
+                    </div>
+                </div>
+                
+                <div class="step-note">
+                    <i class="fas fa-info-circle"></i>
+                    الحقول ذات النجم (*) إلزامية للاستمرار
+                </div>
+            </section>
+
+            <!-- ========== الخطوة 2: الخبرات والتعليم ========== -->
+            <section class="step" id="step2">
+                <div class="step-header">
+                    <h2><i class="fas fa-briefcase"></i> الخبرات والتعليم</h2>
+                    <p class="step-desc">سجل خبراتك العملية وتحصيلك العلمي</p>
+                </div>
+                
+                <!-- قسم الخبرات -->
+                <div class="form-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-building"></i> الخبرات العملية
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="company">اسم الشركة</label>
+                            <input type="text" id="company" placeholder="اسم المؤسسة" 
+                                   class="input-box">
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="jobRole">المسمى الوظيفي</label>
+                            <input type="text" id="jobRole" placeholder="ماذا كنت تعمل؟" 
+                                   class="input-box">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="workDuration">فترة العمل</label>
+                            <input type="text" id="workDuration" placeholder="2020 - 2023" 
+                                   class="input-box">
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="workLocation">المكان (اختياري)</label>
+                            <input type="text" id="workLocation" placeholder="المدينة" 
+                                   class="input-box">
+                        </div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="workDescription">الوصف والإنجازات</label>
+                        <textarea id="workDescription" rows="2" 
+                                  placeholder="صف مهامك وإنجازاتك في هذه الوظيفة..."
+                                  class="textarea-box"></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn-add" id="addExperienceBtn">
+                        <i class="fas fa-plus-circle"></i> إضافة خبرة أخرى
+                    </button>
+                    
+                    <!-- قائمة الخبرات المضافة -->
+                    <div class="items-list" id="experiencesList">
+                        <!-- تظهر الخبرات هنا -->
+                    </div>
+                </div>
+                
+                <!-- قسم التعليم -->
+                <div class="form-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-graduation-cap"></i> التعليم
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="degree">المؤهل العلمي</label>
+                            <input type="text" id="degree" placeholder="بكالوريوس/دبلوم" 
+                                   class="input-box">
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="university">اسم المؤسسة</label>
+                            <input type="text" id="university" placeholder="اسم الجامعة/المعهد" 
+                                   class="input-box">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="studyField">التخصص</label>
+                            <input type="text" id="studyField" placeholder="علوم حاسوب" 
+                                   class="input-box">
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="gradYear">سنة التخرج</label>
+                            <input type="text" id="gradYear" placeholder="2023" 
+                                   class="input-box">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== الخطوة 3: المهارات ========== -->
+            <section class="step" id="step3">
+                <div class="step-header">
+                    <h2><i class="fas fa-tools"></i> المهارات والقدرات</h2>
+                    <p class="step-desc">أضف مهاراتك التقنية والشخصية</p>
+                </div>
+                
+                <!-- المهارات التقنية -->
+                <div class="form-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-code"></i> المهارات التقنية
+                    </h3>
+                    
+                    <div class="skills-input-box">
+                        <input type="text" id="skillInput" 
+                               placeholder="اكتب مهارة ثم اضفها (مثال: HTML)"
+                               class="input-box">
+                        <button type="button" class="btn-skill-add" id="addSkillBtn">
+                            <i class="fas fa-plus"></i> إضافة
+                        </button>
+                    </div>
+                    
+                    <!-- عرض المهارات -->
+                    <div class="skills-container" id="skillsContainer">
+                        <div class="skill-item">
+                            HTML <span class="skill-remove"><i class="fas fa-times"></i></span>
+                        </div>
+                        <div class="skill-item">
+                            CSS <span class="skill-remove"><i class="fas fa-times"></i></span>
+                        </div>
+                        <div class="skill-item">
+                            JavaScript <span class="skill-remove"><i class="fas fa-times"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="hint-box">
+                        <i class="fas fa-lightbulb"></i>
+                        انقر على أي مهارة لإزالتها من القائمة
+                    </div>
+                </div>
+                
+                <!-- اللغات -->
+                <div class="form-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-language"></i> اللغات
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="input-field half">
+                            <label for="language1">اللغة الأولى</label>
+                            <input type="text" id="language1" value="العربية" 
+                                   class="input-box">
+                            <select id="language1Level" class="select-box">
+                                <option value="ممتاز">ممتاز</option>
+                                <option value="جيد جداً">جيد جداً</option>
+                                <option value="جيد">جيد</option>
+                                <option value="مبتدئ">مبتدئ</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-field half">
+                            <label for="language2">لغة أخرى</label>
+                            <input type="text" id="language2" placeholder="الإنجليزية" 
+                                   class="input-box">
+                            <select id="language2Level" class="select-box">
+                                <option value="ممتاز">ممتاز</option>
+                                <option value="جيد جداً">جيد جداً</option>
+                                <option value="جيد">جيد</option>
+                                <option value="مبتدئ">مبتدئ</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مهارات شخصية -->
+                <div class="form-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-users"></i> المهارات الشخصية
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="input-field">
+                            <label for="personalSkills">مهاراتك الشخصية</label>
+                            <textarea id="personalSkills" rows="2" 
+                                      placeholder="مثال: العمل الجماعي، القيادة، التواصل الفعال..."
+                                      class="textarea-box"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== الخطوة 4: المعاينة والنتيجة ========== -->
+            <section class="step" id="step4">
+                <div class="step-header">
+                    <h2><i class="fas fa-eye"></i> معاينة السيرة الذاتية</h2>
+                    <p class="step-desc">راجع سيرتك الذاتية النهائية</p>
+                </div>
+                
+                <!-- معاينة السيرة الذاتية -->
+                <div class="preview-card">
+                    <div class="cv-preview" id="cvPreview">
+                        
+                        <!-- رأس السيرة الذاتية -->
+                        <div class="cv-header">
+                            <div class="cv-name" id="cvName">الاسم الكامل</div>
+                            <div class="cv-title" id="cvTitle">المسمى الوظيفي</div>
+                            <div class="cv-contact">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span id="cvEmail">email@example.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span id="cvPhone">05X XXX XXXX</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="cvAddress">المدينة، الدولة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محتوى السيرة الذاتية -->
+                        <div class="cv-content">
+                            
+                            <!-- الملخص -->
+                            <div class="cv-section">
+                                <h3 class="cv-section-title">
+                                    <i class="fas fa-user"></i> ملخص شخصي
+                                </h3>
+                                <p id="cvSummary">هنا سيظهر الملخص الشخصي الذي كتبته...</p>
+                            </div>
+                            
+                            <!-- الخبرات -->
+                            <div class="cv-section">
+                                <h3 class="cv-section-title">
+                                    <i class="fas fa-briefcase"></i> الخبرات العملية
+                                </h3>
+                                <div id="cvExperiences">
+                                    <div class="cv-item">
+                                        <div class="cv-item-title">مطور ويب - شركة التقنية</div>
+                                        <div class="cv-item-date">2020 - 2023</div>
+                                        <p>تطوير وتصميم مواقع ويب باستخدام التقنيات الحديثة</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- التعليم -->
+                            <div class="cv-section">
+                                <h3 class="cv-section-title">
+                                    <i class="fas fa-graduation-cap"></i> التعليم
+                                </h3>
+                                <div id="cvEducation">
+                                    <div class="cv-item">
+                                        <div class="cv-item-title">بكالوريوس علوم حاسوب</div>
+                                        <div class="cv-item-date">2023</div>
+                                        <p>جامعة الملك سعود</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- المهارات -->
+                            <div class="cv-section">
+                                <h3 class="cv-section-title">
+                                    <i class="fas fa-code"></i> المهارات
+                                </h3>
+                                <div id="cvSkills">
+                                    <div class="skills-tags">
+                                        <span class="cv-skill-tag">HTML</span>
+                                        <span class="cv-skill-tag">CSS</span>
+                                        <span class="cv-skill-tag">JavaScript</span>
+                                    </div>
+                                    <div id="cvLanguages" class="languages-list">
+                                        <strong>اللغات:</strong> العربية (ممتاز)
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإجراءات -->
+                <div class="action-buttons">
+                    <button class="action-btn primary" id="printBtn">
+                        <i class="fas fa-print"></i> طباعة السيرة الذاتية
+                    </button>
+                    <button class="action-btn secondary" id="copyBtn">
+                        <i class="fas fa-copy"></i> نسخ النص
+                    </button>
+                    <button class="action-btn secondary" id="newBtn">
+                        <i class="fas fa-redo"></i> بدء جديد
+                    </button>
+                </div>
+                
+                <!-- نصائح -->
+                <div class="tips-box">
+                    <h4><i class="fas fa-tips"></i> نصائح مهمة:</h4>
+                    <ul>
+                        <li>اطبع السيرة الذاتية أو انسخ النص لحفظها</li>
+                        <li>يمكنك العودة وتعديل أي قسم بالنقر على الخطوات أعلاه</li>
+                        <li>البيانات تُحفظ تلقائياً في متصفحك</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- أزرار التنقل -->
+        <div class="navigation">
+            <button class="nav-btn prev" id="prevBtn">
+                <i class="fas fa-arrow-right"></i> السابق
+            </button>
+            
+            <!-- المؤشر السريع -->
+            <div class="step-dots">
+                <div class="dot active" data-step="1"></

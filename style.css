@@ -1,0 +1,726 @@
+/* ===== الأساسيات ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(75, 0, 130, 0.15) 0%, transparent 50%),
+        linear-gradient(45deg, #000 0%, #0a0014 100%);
+    z-index: -1;
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px;
+    position: relative;
+}
+
+/* ===== الهيدر ===== */
+.app-header {
+    background: rgba(26, 0, 51, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #8a2be2, #4b0082);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+}
+
+.logo-text h1 {
+    font-size: 24px;
+    background: linear-gradient(90deg, #8a2be2, #9370db);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+.logo-text p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.progress-info {
+    margin-top: 15px;
+}
+
+.step-counter {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+#currentStepNum {
+    color: #8a2be2;
+    font-weight: bold;
+}
+
+.progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-line {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, #8a2be2, #9370db);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+/* ===== الخطوات ===== */
+.main-content {
+    margin-bottom: 20px;
+}
+
+.step {
+    display: none;
+    animation: slideIn 0.4s ease;
+}
+
+.step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.step-header h2 {
+    font-size: 22px;
+    color: #9370db;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.step-desc {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ===== البطاقات والنماذج ===== */
+.form-card {
+    background: rgba(40, 0, 80, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.section-title {
+    color: #ba9de8;
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-field {
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-box, .textarea-box, .select-box {
+    width: 100%;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.input-box:focus, .textarea-box:focus, .select-box:focus {
+    outline: none;
+    border-color: #8a2be2;
+    background: rgba(138, 43, 226, 0.1);
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
+}
+
+.textarea-box {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+.field-hint {
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.half {
+    flex: 1;
+}
+
+/* ===== الأزرار ===== */
+.btn-add, .btn-skill-add {
+    background: linear-gradient(135deg, #8a2be2, #7a1fd9);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-add:hover, .btn-skill-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+    background: linear-gradient(135deg, #7a1fd9, #6a19c7);
+}
+
+/* ===== المهارات ===== */
+.skills-input-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.skills-input-box .input-box {
+    flex: 1;
+}
+
+.btn-skill-add {
+    width: auto;
+    min-width: 80px;
+    margin-top: 0;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 50px;
+}
+
+.skill-item {
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid #8a2be2;
+    border-radius: 20px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d4bff9;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.skill-item:hover {
+    background: rgba(138, 43, 226, 0.3);
+    transform: translateY(-2px);
+}
+
+.skill-remove {
+    color: #ff6b8b;
+    font-size: 14px;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.skill-remove:hover {
+    background: rgba(255, 107, 139, 0.2);
+}
+
+.hint-box {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffd700;
+    font-size: 14px;
+}
+
+/* ===== القوائم ===== */
+.items-list {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+/* ===== المعاينة ===== */
+.preview-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cv-preview {
+    padding: 30px;
+    color: #333;
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #8a2be2;
+}
+
+.cv-name {
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.cv-title {
+    font-size: 18px;
+    color: #8a2be2;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.cv-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cv-content {
+    padding: 20px 0;
+}
+
+.cv-section {
+    margin-bottom: 25px;
+}
+
+.cv-section-title {
+    color: #8a2be2;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cv-item {
+    margin-bottom: 20px;
+    padding-left: 20px;
+    border-left: 3px solid #9370db;
+    padding-left: 15px;
+}
+
+.cv-item-title {
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.cv-item-date {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cv-skill-tag {
+    background: #8a2be2;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+}
+
+.languages-list {
+    color: #555;
+    font-size: 15px;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #8a2be2, #7a1fd9);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+}
+
+/* ===== نصائح ===== */
+.tips-box {
+    background: rgba(0, 100, 255, 0.1);
+    border: 1px solid rgba(0, 100, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tips-box h4 {
+    color: #6495ed;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tips-box ul {
+    padding-right: 20px;
+    color: #ccc;
+}
+
+.tips-box li {
+    margin-bottom: 10px;
+}
+
+/* ===== التنقل ===== */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(26, 0, 51, 0.8);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.nav-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+.nav-btn.prev {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-btn.next {
+    background: linear-gradient(135deg, #8a2be2, #7a1fd9);
+    color: white;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+}
+
+.nav-btn.prev:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.step-dots {
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: #8a2be2;
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background: rgba(138, 43, 226, 0.5);
+}
+
+/* ===== الفوتر ===== */
+.app-footer {
+    text-align: center;
+    padding: 25px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    border: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #aaa;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+.footer-section i {
+    font-size: 24px;
+    color: #8a2be2;
+}
+
+.copyright {
+    color: #777;
+    font-size: 13px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== رسائل التنبيه ===== */
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+    max-width: 300px;
+    text-align: center;
+    display: none;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ===== التجاوب ===== */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 10px;
+    }
+    
+    .logo {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .logo-text h1 {
+        font-size: 20px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .half {
+        width: 100%;
+    }
+    
+    .skills-input-box {
+        flex-direction: column;
+    }
+    
+    .btn-skill-add {
+        width: 100%;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-btn {
+        width: 100%;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .cv-contact {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .cv-name {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-card, .preview-card {
+        padding: 15px;
+    }
+    
+    .cv-preview {
+        padding: 20px;
+    }
+    
+    .step-header h2 {
+        font-size: 20px;
+    }
+}
